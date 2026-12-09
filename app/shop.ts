@@ -13,7 +13,7 @@ export const shop = {
   photoAlt: "Front view of the tailor shop",
 
   // ── SEO / location (VERY important for "near me" searches) ──
-  siteUrl: "https://www.example.com", // TODO: real website address, no trailing slash
+  siteUrl: "https://tailor-chi-ten.vercel.app", // TODO: real website address, no trailing slash
   city: "Your City", // TODO
   area: "Your Area", // TODO: neighbourhood / locality
   state: "Your State", // TODO
