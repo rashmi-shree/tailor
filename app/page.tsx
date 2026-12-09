@@ -4,6 +4,7 @@ import {
   customerPhotos,
   faqs,
   garments,
+  googleRating,
   reviews,
   services,
   shop,
@@ -294,26 +295,57 @@ export default function Home() {
             <h2 className="text-center font-serif text-3xl font-bold">
               What our customers say
             </h2>
-            <p className="mt-2 text-center text-foreground/70">
-              Real reviews from Google Maps
-            </p>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {reviews.map((r) => (
-                <figure key={r.name} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm">
+            <div className="mt-4 flex flex-col items-center gap-1">
+              <div className="flex items-center gap-2">
+                <span className="font-serif text-5xl font-bold text-accent">
+                  {googleRating.score}
+                </span>
+                <span aria-hidden className="text-2xl tracking-wider text-amber-500">
+                  ★★★★★
+                </span>
+              </div>
+              <p className="text-foreground/70">
+                {googleRating.ratings} ratings on Google Maps &middot;{" "}
+                {googleRating.writtenReviews} written reviews, all 5-star
+              </p>
+            </div>
+
+            {/* Featured (longest) review */}
+            <div className="mt-10 space-y-5">
+              {reviews.slice(0, 1).map((r) => (
+                <figure key={r.name} className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
                   <div aria-label={`${r.stars} out of 5 stars`} className="text-xl tracking-wider text-amber-500">
                     {"★".repeat(r.stars)}
                   </div>
-                  <blockquote className="mt-3 flex-1 text-foreground/80">
-                    &ldquo;{r.text}&rdquo;
+                  <blockquote className="mt-3 whitespace-pre-line text-foreground/80">
+                    {r.text}
                   </blockquote>
                   <figcaption className="mt-4 text-sm">
                     <span className="font-semibold">{r.name}</span>
                     <span className="text-foreground/60">
-                      {r.badge ? ` · ${r.badge}` : ""} · {r.when} on Google
+                      {r.badge ? ` · ${r.badge}` : ""} · Google review
                     </span>
                   </figcaption>
                 </figure>
               ))}
+              <div className="grid gap-5 md:grid-cols-2">
+                {reviews.slice(1).map((r) => (
+                  <figure key={r.name} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm">
+                    <div aria-label={`${r.stars} out of 5 stars`} className="text-xl tracking-wider text-amber-500">
+                      {"★".repeat(r.stars)}
+                    </div>
+                    <blockquote className="mt-3 flex-1 text-foreground/80">
+                      &ldquo;{r.text}&rdquo;
+                    </blockquote>
+                    <figcaption className="mt-4 text-sm">
+                      <span className="font-semibold">{r.name}</span>
+                      <span className="text-foreground/60">
+                        {r.badge ? ` · ${r.badge}` : ""} · Google review
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
             {shop.mapsLink && (
               <p className="mt-8 text-center">
@@ -329,8 +361,11 @@ export default function Home() {
             )}
 
             <h3 className="mt-14 text-center font-serif text-2xl font-bold">
-              Photos shared by customers
+              Photos shared by a customer
             </h3>
+            <p className="mt-1 text-center text-sm text-foreground/60">
+              Posted by Krishna Kumar on Google Maps
+            </p>
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
               {customerPhotos.map((p) => (
                 <div key={p.src} className="relative aspect-square overflow-hidden rounded-xl shadow-sm">

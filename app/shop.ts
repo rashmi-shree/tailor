@@ -56,28 +56,58 @@ export const shop = {
   },
 };
 
-// Real reviews from the shop's Google Maps listing.
+// Google Maps rating, checked on 9 Dec 2026: 8 x 5-star + 2 x 4-star = 4.8 from 10 ratings.
+// Update these numbers if the rating changes. Only shown in the page text,
+// NOT in search-result markup (Google ignores self-added star ratings).
+export const googleRating = {
+  score: "4.8",
+  ratings: 10,
+  writtenReviews: 5,
+};
+
+// Real reviews from the shop's Google Maps listing – text copied word for word.
 export const reviews = [
   {
     name: "VSR",
     badge: "Local Guide",
-    when: "2 weeks ago",
     stars: 5,
-    text: "As a man, one should find a tailor who understands his needs and preferences and Ramu plays that role for me. I have gotten all sorts of alterations done – shirts: length shortening, tapering, cuff shortening. Pants: tapering, length shortening, waist tapering. He's great at suggesting the right measurement for the right clothes based on the occasion. … Once you wear something he has tailored, you'll not complain about the amount you paid.",
+    text: `As a man, one should find a tailor who understands his needs and preferences and Ramu plays that role for me.
+
+Ramu has about 6 tailors working for him. They work on the basement of the building you can see on street view.
+
+I have gotten all sorts of alterations done-
+Shirts- length shortening, tapering, cuff shortening.
+Pants- tapering, length shortening, waist tapering.
+He's great at suggesting the right measurement for the right clothes based on the occassion.
+
+He's 2x more expensive than your usual roadside tailor but he justifies the price fully. Once you wear something he has tailored, you'll not complain about the amount you paid.
+
+He's off on a Friday as opposed to Sunday.
+If you have any sort of alterations to be done- formals, casuals, lounge wear and everything else in between, this is the guy to trust.`,
   },
   {
     name: "Chethan Sharma",
     badge: "Local Guide",
-    when: "a year ago",
     stars: 5,
     text: "They are hands down the best alteration tailors in this part of the City. Very reliable & timely in their work.",
   },
   {
     name: "Krishna Kumar",
     badge: "",
-    when: "a year ago",
     stars: 5,
     text: "Fantastic work by Ramu & Prasad on the alteration job – very professional and precise!",
+  },
+  {
+    name: "V B",
+    badge: "Local Guide",
+    stars: 5,
+    text: "Extremely professional service. Very skilled tailor who understood the requirements and did a super perfect job.",
+  },
+  {
+    name: "K G K MURTHY",
+    badge: "Local Guide",
+    stars: 5,
+    text: "Good place for alteration of clothes.",
   },
 ];
 
