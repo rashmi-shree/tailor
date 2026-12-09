@@ -1,7 +1,15 @@
 import Image from "next/image";
-import { alterationGroups, faqs, garments, services, shop } from "./shop";
+import {
+  alterationGroups,
+  customerPhotos,
+  faqs,
+  garments,
+  reviews,
+  services,
+  shop,
+} from "./shop";
 
-const telHref = `tel:${shop.phone.replace(/[^+\d]/g, "")}`;
+const telHref = `tel:${shop.phoneRaw}`;
 const waHref = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(
   "Hello, I would like to get a cloth altered."
 )}`;
@@ -15,7 +23,7 @@ const jsonLd = {
       "@type": ["LocalBusiness", "ClothingStore"],
       "@id": `${shop.siteUrl}/#business`,
       name: shop.name,
-      description: `Tailor shop in ${shop.area}, ${shop.city} for alteration and stitching of new and old clothes – shirt, blouse, pant, skirt, saree, kurti, dress.`,
+      description: `Tailor shop in ${shop.area}, ${shop.city} (${shop.cityAlt}) for alteration and stitching of new and old clothes – shirt, blouse, pant, skirt, saree, kurti, dress.`,
       url: shop.siteUrl,
       image: photoUrl,
       telephone: shop.phone,
@@ -38,9 +46,17 @@ const jsonLd = {
             },
           }
         : {}),
-      areaServed: [shop.city, shop.area, ...shop.nearbyAreas],
+      areaServed: [shop.city, shop.cityAlt, shop.area, ...shop.nearbyAreas],
       ...(shop.mapsLink ? { hasMap: shop.mapsLink } : {}),
-      openingHours: ["Mo-Sa 10:00-20:00"],
+      alternateName: [shop.nameLocal, `City Fashion Tailors ${shop.cityAlt}`],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: shop.openingSpec.dayOfWeek,
+          opens: shop.openingSpec.opens,
+          closes: shop.openingSpec.closes,
+        },
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Tailoring and alteration services",
@@ -80,7 +96,8 @@ export default function Home() {
             <a href="#services" className="hover:text-accent">Services</a>
             <a href="#alterations" className="hover:text-accent">Alterations</a>
             <a href="#faq" className="hover:text-accent">FAQ</a>
-            <a href="#shop" className="hover:text-accent">Our Shop</a>
+            <a href="#shop" className="hover:text-accent">Shop</a>
+            <a href="#reviews" className="hover:text-accent">Reviews</a>
             <a href="#contact" className="hover:text-accent">Contact</a>
           </nav>
           <a
@@ -150,7 +167,7 @@ export default function Home() {
         </section>
 
         {/* Services */}
-        <section id="services" className="bg-soft">
+        <section id="services" className="scroll-mt-16 bg-soft">
           <div className="mx-auto max-w-5xl px-5 py-16">
             <h2 className="text-center font-serif text-3xl font-bold">
               Our services
@@ -169,7 +186,7 @@ export default function Home() {
         </section>
 
         {/* Popular alterations */}
-        <section id="alterations" className="mx-auto max-w-5xl px-5 py-16">
+        <section id="alterations" className="scroll-mt-16 mx-auto max-w-5xl px-5 py-16">
           <h2 className="text-center font-serif text-3xl font-bold">
             Clothes alteration in {shop.city} – shirt, blouse, pant &amp; more
           </h2>
@@ -192,7 +209,7 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-soft">
+        <section id="faq" className="scroll-mt-16 bg-soft">
           <div className="mx-auto max-w-3xl px-5 py-16">
             <h2 className="text-center font-serif text-3xl font-bold">
               Frequently asked questions
@@ -210,30 +227,128 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Shop photo */}
-        <section id="shop" className="mx-auto max-w-5xl px-5 py-16">
+        {/* Shop + photo */}
+        <section id="shop" className="scroll-mt-16 mx-auto max-w-5xl px-5 py-16">
           <h2 className="text-center font-serif text-3xl font-bold">
             Visit our tailor shop in {shop.area}, {shop.city}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-foreground/70">
-            Serving {shop.area}, {shop.nearbyAreas.join(", ")} and all of{" "}
-            {shop.city}.
+            On Outer Ring Road, {shop.area} – serving {shop.nearbyAreas.join(", ")} and
+            all of {shop.city} ({shop.cityAlt}).
           </p>
-          <div className="relative mt-8 aspect-[3/2] w-full overflow-hidden rounded-2xl shadow-md">
-            <Image
-              src={shop.photo}
-              alt={shop.photoAlt}
-              fill
-              sizes="(min-width: 1024px) 1024px, 100vw"
-              className="object-cover"
-              unoptimized={shop.photo.endsWith(".svg")}
-              priority={false}
-            />
+          <div className="mt-10 grid items-center gap-8 md:grid-cols-2">
+            <div className="relative mx-auto aspect-[762/915] w-full max-w-sm overflow-hidden rounded-2xl shadow-md md:max-w-none">
+              <Image
+                src={shop.photo}
+                alt={shop.photoAlt}
+                fill
+                sizes="(min-width: 768px) 480px, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="space-y-4">
+              <h3 className="font-serif text-2xl font-bold text-accent">
+                {shop.name}
+                <span className="block text-lg font-normal text-foreground/70">
+                  {shop.nameLocal}
+                </span>
+              </h3>
+              <p className="text-foreground/80">
+                &ldquo;Alteration done here&rdquo; – look for the red{" "}
+                <strong>City Fashion Tailors</strong> board on Outer Ring Road,
+                just below the Unisex Salon &amp; Spa, above Awesome Fashion.
+              </p>
+              <address className="not-italic text-foreground/80">{shop.address}</address>
+              <ul className="space-y-1 text-foreground/80">
+                {shop.hours.map((h) => (
+                  <li key={h.days}>
+                    <strong>{h.days}:</strong> {h.time}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={telHref}
+                  className="rounded-full bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark"
+                >
+                  📞 Call {shop.phone}
+                </a>
+                {shop.mapsLink && (
+                  <a
+                    href={shop.mapsLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border-2 border-accent px-6 py-3 font-semibold text-accent hover:bg-accent hover:text-white"
+                  >
+                    📍 Get directions
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Reviews */}
+        <section id="reviews" className="scroll-mt-16 bg-soft">
+          <div className="mx-auto max-w-5xl px-5 py-16">
+            <h2 className="text-center font-serif text-3xl font-bold">
+              What our customers say
+            </h2>
+            <p className="mt-2 text-center text-foreground/70">
+              Real reviews from Google Maps
+            </p>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {reviews.map((r) => (
+                <figure key={r.name} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm">
+                  <div aria-label={`${r.stars} out of 5 stars`} className="text-xl tracking-wider text-amber-500">
+                    {"★".repeat(r.stars)}
+                  </div>
+                  <blockquote className="mt-3 flex-1 text-foreground/80">
+                    &ldquo;{r.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 text-sm">
+                    <span className="font-semibold">{r.name}</span>
+                    <span className="text-foreground/60">
+                      {r.badge ? ` · ${r.badge}` : ""} · {r.when} on Google
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {shop.mapsLink && (
+              <p className="mt-8 text-center">
+                <a
+                  href={shop.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-accent underline underline-offset-4"
+                >
+                  Read all reviews on Google Maps →
+                </a>
+              </p>
+            )}
+
+            <h3 className="mt-14 text-center font-serif text-2xl font-bold">
+              Photos shared by customers
+            </h3>
+            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {customerPhotos.map((p) => (
+                <div key={p.src} className="relative aspect-square overflow-hidden rounded-xl shadow-sm">
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="bg-accent text-white">
+        <section id="contact" className="scroll-mt-16 bg-accent text-white">
           <div className="mx-auto max-w-5xl px-5 py-16">
             <h2 className="text-center font-serif text-3xl font-bold">
               Contact us

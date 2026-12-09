@@ -13,8 +13,8 @@ const sans = Inter({
   subsets: ["latin"],
 });
 
-const title = `Tailor in ${shop.area}, ${shop.city} | Shirt, Blouse, Pant Alteration – ${shop.name}`;
-const description = `${shop.name} – tailor shop in ${shop.area}, ${shop.city}. Alteration of new & old clothes: shirt size alteration, blouse fitting, pant hemming, skirt, saree fall-pico, kurti & dress. Call ${shop.phone}.`;
+const title = `Tailor in ${shop.area}, ${shop.city} | Clothes Alteration – ${shop.name}`;
+const description = `${shop.name} – tailor & alteration shop in ${shop.area}, ${shop.city} (${shop.cityAlt}), Outer Ring Road. Alteration of new & old clothes: shirt size alteration, blouse fitting, pant hemming, skirt, saree fall-pico, kurti & dress. Call ${shop.phone}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(shop.siteUrl),
@@ -27,9 +27,16 @@ export const metadata: Metadata = {
   authors: [{ name: shop.owner }],
   keywords: [
     `tailor in ${shop.city}`,
+    `tailor in ${shop.cityAlt}`,
+    `tailor in ${shop.area}`,
+    `alteration tailor ${shop.area} ${shop.cityAlt}`,
+    `tailor near Outer Ring Road ${shop.cityAlt}`,
+    shop.nameLocal,
+    `City Fashion Tailors`,
     `tailor near me`,
     `tailor shop ${shop.area}`,
     `clothes alteration ${shop.city}`,
+    `clothes alteration ${shop.cityAlt}`,
     `alteration shop near me`,
     `new shirt alteration`,
     `shirt size alteration`,

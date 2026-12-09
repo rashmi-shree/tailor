@@ -3,39 +3,91 @@
 // ─────────────────────────────────────────────────────────────
 
 export const shop = {
-  name: "Your Tailor Shop", // TODO: shop name
+  name: "City Fashion Tailor",
+  nameLocal: "ಸಿಟಿ ಫ್ಯಾಷನ್ ಟೈಲರ್", // name in Kannada (helps local searches)
   tagline: "Alterations & tailoring for every kind of clothing",
-  owner: "Master Tailor", // TODO: tailor's name
+  owner: "Ramu",
 
-  // Put the shop photo in the /public folder (e.g. public/shop.jpg)
-  // and change this to "/shop.jpg"
-  photo: "/shop-placeholder.svg",
-  photoAlt: "Front view of the tailor shop",
+  // Shop photo lives in /public/shop.jpg
+  photo: "/shop.jpg",
+  photoAlt:
+    "City Fashion Tailors – alteration done here – shop front on Outer Ring Road, Banashankari, Bengaluru",
 
   // ── SEO / location (VERY important for "near me" searches) ──
-  siteUrl: "https://tailor-chi-ten.vercel.app", // TODO: real website address, no trailing slash
-  city: "Your City", // TODO
-  area: "Your Area", // TODO: neighbourhood / locality
-  state: "Your State", // TODO
-  postalCode: "000000", // TODO
+  siteUrl: "https://tailor-chi-ten.vercel.app", // change when you buy a custom domain
+  city: "Bengaluru",
+  cityAlt: "Bangalore", // people also search this spelling
+  area: "Banashankari",
+  state: "Karnataka",
+  postalCode: "560085",
   country: "IN",
-  // optional – get from Google Maps (right-click a place). Leave 0 to skip.
-  latitude: 0,
-  longitude: 0,
+  latitude: 12.9248248,
+  longitude: 77.550594,
   // other nearby places customers come from
-  nearbyAreas: ["Nearby Area 1", "Nearby Area 2", "Nearby Area 3"], // TODO
-  priceRange: "₹", // ₹ cheap, ₹₹ medium
-
-  phone: "+91 00000 00000", // TODO: phone number
-  whatsapp: "910000000000", // TODO: country code + number, digits only
-  email: "", // optional – leave "" to hide
-  address: "Shop No. __, Street name, Area, City - PIN", // TODO: address
-  mapsLink: "", // optional – Google Maps share link, leave "" to hide
-  hours: [
-    { days: "Monday – Saturday", time: "10:00 AM – 8:00 PM" },
-    { days: "Sunday", time: "Closed" },
+  nearbyAreas: [
+    "Outer Ring Road",
+    "Banashankari 3rd Stage",
+    "Kathriguppe",
+    "Hosakerehalli",
+    "Padmanabhanagar",
+    "Girinagar",
+    "Kumaraswamy Layout",
+    "Jayanagar",
   ],
+  priceRange: "₹₹",
+
+  phone: "+91 99723 17535",
+  phoneRaw: "+919972317535",
+  whatsapp: "919972317535", // country code + number, digits only
+  email: "", // optional – leave "" to hide
+  address:
+    "322, Outer Ring Rd, Phase 3, Banashankari, Bengaluru, Karnataka 560085",
+  mapsLink:
+    "https://www.google.com/maps/place/City+Fashion+Tailor/@12.9249141,77.5507017,20z/data=!4m8!3m7!1s0x3bae3e3207af7ddf:0xe2e6766d94fbe223!8m2!3d12.9248248!4d77.550594!9m1!1b1!16s%2Fg%2F12632mx1r",
+  hours: [
+    { days: "Saturday – Thursday", time: "8:30 AM – 9:00 PM" },
+    { days: "Friday", time: "Closed" },
+  ],
+  // used for Google (machine readable)
+  openingSpec: {
+    dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    opens: "08:30",
+    closes: "21:00",
+  },
 };
+
+// Real reviews from the shop's Google Maps listing.
+export const reviews = [
+  {
+    name: "VSR",
+    badge: "Local Guide",
+    when: "2 weeks ago",
+    stars: 5,
+    text: "As a man, one should find a tailor who understands his needs and preferences and Ramu plays that role for me. I have gotten all sorts of alterations done – shirts: length shortening, tapering, cuff shortening. Pants: tapering, length shortening, waist tapering. He's great at suggesting the right measurement for the right clothes based on the occasion. … Once you wear something he has tailored, you'll not complain about the amount you paid.",
+  },
+  {
+    name: "Chethan Sharma",
+    badge: "Local Guide",
+    when: "a year ago",
+    stars: 5,
+    text: "They are hands down the best alteration tailors in this part of the City. Very reliable & timely in their work.",
+  },
+  {
+    name: "Krishna Kumar",
+    badge: "",
+    when: "a year ago",
+    stars: 5,
+    text: "Fantastic work by Ramu & Prasad on the alteration job – very professional and precise!",
+  },
+];
+
+// Photos shared by customers on Google Maps (Krishna Kumar's review).
+export const customerPhotos = [
+  { src: "/images/customer-1.jpg", alt: "Black Levi's jeans after alteration at City Fashion Tailor" },
+  { src: "/images/customer-2.jpg", alt: "Black slim-fit jeans altered at City Fashion Tailor, Banashankari" },
+  { src: "/images/customer-3.jpg", alt: "Grey jeans waist and length alteration by City Fashion Tailor" },
+  { src: "/images/customer-4.jpg", alt: "Blue jeans neatly altered at City Fashion Tailor Bengaluru" },
+];
 
 export const garments = [
   { name: "Blouse", icon: "👚" },
